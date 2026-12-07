@@ -1,0 +1,383 @@
+// ============================================================
+//  Buttons, marquee, cards, accordion, form
+// ============================================================
+
+@use 'variables' as *;
+
+// --- Buttons ----------------------------------------------
+.btn {
+  --bs-btn-focus-box-shadow: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  padding: .95rem 1.6rem;
+  border-radius: $radius-xs;
+  border: 1.5px solid transparent;
+  font-family: $font-body;
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  line-height: 1;
+  transition: transform $fast $ease, background-color $fast $ease,
+              color $fast $ease, box-shadow $fast $ease;
+
+  &:active { transform: translateY(1px); }
+}
+
+.btn__arrow {
+  @include icon-stroke(15px, 2);
+  transition: transform $fast $ease;
+}
+
+.btn:hover .btn__arrow { transform: translateX(4px); }
+
+.btn-volt {
+  background: $volt;
+  border-color: $volt;
+  color: $ink;
+  box-shadow: 5px 5px 0 0 $ink;
+
+  &:hover,
+  &:focus-visible {
+    background: $volt-deep;
+    border-color: $volt-deep;
+    color: $ink;
+    box-shadow: 2px 2px 0 0 $ink;
+    transform: translate(3px, 3px);
+  }
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: rgba(10, 15, 28, .28);
+  color: $ink;
+
+  &:hover,
+  &:focus-visible {
+    background: $ink;
+    border-color: $ink;
+    color: $paper;
+  }
+}
+
+.btn-sm {
+  padding: .7rem 1.2rem;
+  font-size: .74rem;
+}
+
+// --- Marquee ----------------------------------------------
+.marquee {
+  background: $ink;
+  color: $paper;
+  overflow: hidden;
+  padding: .95rem 0;
+  border-block: 1px solid rgba(255, 255, 255, .08);
+
+  &__track {
+    display: flex;
+    align-items: center;
+    gap: 1.9rem;
+    width: max-content;
+    white-space: nowrap;
+    font-family: $font-display;
+    font-size: clamp(.95rem, 1.6vw, 1.25rem);
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    animation: marquee 34s linear infinite;
+  }
+
+  .sep {
+    color: $volt;
+    font-size: .8em;
+  }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+// --- Service cards ----------------------------------------
+.svc {
+  position: relative;
+  height: 100%;
+  padding: 2.1rem 1.7rem 1.7rem;
+  background: $white;
+  border: 1px solid $ink-line;
+  border-radius: $radius-sm;
+  transition: transform .35s $ease, box-shadow .35s $ease, border-color .35s $ease;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 3px;
+    background: $volt;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .35s $ease;
+  }
+
+  &:hover {
+    transform: translateY(-6px);
+    border-color: rgba(10, 15, 28, .2);
+    box-shadow: $shadow-md;
+
+    &::after { transform: scaleX(1); }
+
+    .svc__icon {
+      background: $ink;
+      color: $volt;
+      transform: rotate(-6deg);
+    }
+  }
+
+  &__num {
+    position: absolute;
+    top: 1.35rem;
+    right: 1.5rem;
+    font-family: $font-display;
+    font-size: .9rem;
+    font-weight: 600;
+    color: rgba(10, 15, 28, .22);
+    letter-spacing: .06em;
+  }
+
+  &__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    margin-bottom: 1.35rem;
+    border-radius: $radius-xs;
+    background: rgba(201, 242, 74, .2);
+    color: $ink;
+    transition: background-color .35s $ease, color .35s $ease, transform .35s $ease;
+
+    svg { @include icon-stroke(24px, 1.7); }
+  }
+
+  h3 {
+    font-size: 1.22rem;
+    margin-bottom: .55rem;
+    letter-spacing: -.015em;
+  }
+
+  p {
+    font-size: .93rem;
+    color: $muted;
+    margin-bottom: 1.4rem;
+  }
+
+  &__meta {
+    display: inline-block;
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: $ink;
+    padding-top: 1rem;
+    border-top: 1px solid $ink-line;
+    width: 100%;
+  }
+
+  &--accent {
+    background: $ink;
+    border-color: $ink;
+
+    h3 { color: $paper; }
+    p { color: $muted-dark; }
+    .svc__num { color: rgba(255, 255, 255, .25); }
+
+    .svc__icon {
+      background: $volt;
+      color: $ink;
+    }
+
+    .svc__meta {
+      color: $volt;
+      border-top-color: rgba(255, 255, 255, .14);
+    }
+
+    &:hover .svc__icon { background: $paper; color: $ink; }
+  }
+}
+
+// --- Review cards -----------------------------------------
+.review {
+  height: 100%;
+  margin: 0;
+  padding: 2rem 1.8rem;
+  background: $white;
+  border: 1px solid $ink-line;
+  border-radius: $radius-sm;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+
+  blockquote {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.62;
+    color: $ink;
+    flex-grow: 1;
+  }
+
+  figcaption {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid $ink-line;
+
+    strong { display: block; font-size: .9rem; }
+    em {
+      font-style: normal;
+      font-size: .78rem;
+      color: $muted;
+    }
+  }
+
+  &--accent {
+    background: $ink;
+    color: $paper;
+    border-color: $ink;
+
+    blockquote { color: $paper; }
+    figcaption { border-top-color: rgba(255, 255, 255, .14); }
+    em { color: $muted-dark; }
+  }
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border-radius: 50%;
+  background: $volt;
+  color: $ink;
+  font-family: $font-display;
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.stars {
+  color: $amber;
+  letter-spacing: .12em;
+  font-size: .95rem;
+  line-height: 1;
+}
+
+// --- Accordion --------------------------------------------
+.faq-accordion {
+  --bs-accordion-bg: transparent;
+  --bs-accordion-border-color: #{$ink-line};
+  --bs-accordion-border-radius: 0;
+  --bs-accordion-inner-border-radius: 0;
+  --bs-accordion-btn-padding-x: 0;
+  --bs-accordion-btn-padding-y: 1.35rem;
+  --bs-accordion-btn-color: #{$ink};
+  --bs-accordion-btn-bg: transparent;
+  --bs-accordion-active-color: #{$ink};
+  --bs-accordion-active-bg: transparent;
+  --bs-accordion-body-padding-x: 0;
+  --bs-accordion-body-padding-y: 0;
+  --bs-accordion-btn-focus-box-shadow: none;
+
+  .accordion-item {
+    border: 0;
+    border-top: 1px solid $ink-line;
+    background: transparent;
+
+    &:last-child { border-bottom: 1px solid $ink-line; }
+  }
+
+  .accordion-button {
+    font-family: $font-display;
+    font-size: clamp(1.02rem, 1.7vw, 1.22rem);
+    font-weight: 600;
+    letter-spacing: -.01em;
+    gap: 1rem;
+
+    &:not(.collapsed) { color: $ink; }
+
+    &::after {
+      width: 14px;
+      height: 14px;
+      background-size: 14px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%230A0F1C' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M2 8h12M8 2v12'/%3E%3C/svg%3E");
+      transition: transform .3s $ease;
+    }
+
+    &:not(.collapsed)::after {
+      transform: rotate(45deg);
+    }
+  }
+
+  .accordion-body {
+    padding-bottom: 1.6rem;
+    padding-right: clamp(0rem, 4vw, 3rem);
+    color: $muted;
+    font-size: .96rem;
+  }
+}
+
+// --- Form fields ------------------------------------------
+.field {
+  display: block;
+
+  > span {
+    display: block;
+    margin-bottom: .45rem;
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: $muted;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    padding: .9rem 1rem;
+    font-family: $font-body;
+    font-size: .95rem;
+    color: $ink;
+    background: $white;
+    border: 1px solid $ink-line;
+    border-radius: $radius-xs;
+    transition: border-color $fast $ease, box-shadow $fast $ease;
+
+    &::placeholder { color: #9AA2B1; }
+
+    &:focus {
+      outline: none;
+      border-color: $ink;
+      box-shadow: 0 0 0 3px rgba(201, 242, 74, .55);
+    }
+  }
+
+  select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%230A0F1C' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 14px;
+    padding-right: 2.5rem;
+  }
+
+  textarea { resize: vertical; min-height: 108px; }
+}
+
+.field.is-invalid input,
+.field.is-invalid select {
+  border-color: #C0392B;
+  box-shadow: 0 0 0 3px rgba(192, 57, 43, .14);
+}

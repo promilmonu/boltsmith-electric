@@ -1,0 +1,78 @@
+// ============================================================
+//  Design tokens
+// ============================================================
+
+// Colour
+$ink:        #0A0F1C;
+$ink-soft:   #131C2E;
+$ink-line:   rgba(10, 15, 28, 0.12);
+$paper:      #F4F1EA;
+$paper-2:    #EBE7DC;
+$white:      #ffffff;
+$volt:       #C9F24A;   // acid lime — the accent
+$volt-deep:  #A9D62B;
+$amber:      #FFB020;
+$muted:      #5D6675;
+$muted-dark: #97A1B4;
+
+// Type
+$font-display: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
+$font-body:    'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+// Shape / space
+$radius-xs: 4px;
+$radius-sm: 8px;
+$radius-md: 14px;
+$radius-lg: 22px;
+$maxw:      1240px;
+
+// Motion
+$ease: cubic-bezier(.22, .61, .36, 1);
+$fast: .18s;
+$slow: .5s;
+
+$shadow-sm: 0 1px 2px rgba(10, 15, 28, .06);
+$shadow-md: 0 18px 40px -22px rgba(10, 15, 28, .35);
+$shadow-lg: 0 32px 70px -30px rgba(10, 15, 28, .45);
+
+// Breakpoints
+$breakpoints: (
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+  xxl: 1400px,
+);
+
+@mixin bp($name) {
+  @if map-has-key($breakpoints, $name) {
+    @media (min-width: map-get($breakpoints, $name)) { @content; }
+  } @else {
+    @error "Unknown breakpoint `#{$name}`.";
+  }
+}
+
+@mixin bp-down($name) {
+  @if map-has-key($breakpoints, $name) {
+    $w: map-get($breakpoints, $name) - 0.02px;
+    @media (max-width: $w) { @content; }
+  } @else {
+    @error "Unknown breakpoint `#{$name}`.";
+  }
+}
+
+// Reusable helpers
+@mixin icon-stroke($size: 24px, $width: 1.6) {
+  width: $size;
+  height: $size;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: $width;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@mixin focus-ring($color: $volt) {
+  outline: 2px solid $color;
+  outline-offset: 3px;
+}
