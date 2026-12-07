@@ -1,0 +1,26 @@
+name: sync-site
+
+on:
+  push:
+    paths:
+      - .github/workflows/sync-site.yml
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download site bundle
+        run: curl -fsSL --retry 3 --retry-delay 5 -o /tmp/site.zip "https://tmpfiles.org/dl/wBARimnfHv6E/site-sync.zip"
+      - name: Extract
+        run: unzip -o /tmp/site.zip -d .
+      - name: Commit and push
+        run: |
+          git config user.name "promilmonu"
+          git config user.email "49027103+promilmonu@users.noreply.github.com"
+          git add -A
+          git commit -m "Add Boltsmith Electric site: HTML, SCSS, compiled CSS, JS and images"
+          git push
